@@ -3,6 +3,13 @@
 // hint: you can change the style of an element by modifying the value of that element's .style.fontSize, or by updating its .classList.
 
 document.getElementById("submit-button").onclick = function () {
+    const form = document.querySelector(".contact form");
+
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return false;
+    }
+
     document.getElementById("contact-page").innerHTML =
         '<p class="large-text">Thank you for your message</p>';
     return false;
